@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  FieldLens AI · App manifest
+  Week 01: a single activity, no permissions.
+  Coming later (each added in the week that needs it, with comments explaining why):
+    Week 05 → AppFunctionService + android.permission.BIND_APP_FUNCTION_SERVICE,
+              <property android.app.appfunctions.app_metadata>
+    Week 06 → android.permission.CAMERA (CameraX)
+    Week 08 → INTERNET (Firebase AI Logic cloud fallback, App Check)
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:allowBackup="false"
+        android:label="FieldLens AI"
+        android:supportsRtl="true"
+        android:theme="@android:style/Theme.Material.NoActionBar">
+        <!-- 📘 allowBackup=false: model weights staged later in noBackupFilesDir must never
+             be uploaded to cloud backup; we also opt the whole app out for privacy. -->
+
+        <!-- 📘 profileable: lets Perfetto/Android Studio profiler attach to a *release*
+             (non-debuggable) build — needed for honest traces in Week 01 and Week 07. -->
+        <profileable android:shell="true" />
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

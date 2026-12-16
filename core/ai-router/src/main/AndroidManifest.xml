@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  FieldLens AI · :core:ai-router manifest
+  Week 01 needs no permissions. Later weeks merge entries from here into the app:
+    Week 03 → <uses-native-library android:name="libOpenCL.so" android:required="false"/>
+              (+ libvndksupport.so) so LiteRT / LiteRT-LM can reach the vendor GPU driver.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" />
